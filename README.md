@@ -22,32 +22,40 @@ CoreDeskAPI is a FastAPI-based backend service designed for dashboards, CRM syst
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/CoreDeskAPI.git
+```
+```bash
 cd CoreDeskAPI
+```
 
 2. Create a virtual environment and activate it:
-
 ```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate   # Windows
-```bash
-
+python -m venv venv  
+source venv/bin/activate  # Linux/Mac  
+venv\Scripts\activate     # Windows
+```
 3. Install dependencies:
 ```bash
 pip install -r requirements.txt
+```
+4. Create `.env` in the project root with your database credentials:
+```bash
+DATABASE_URL=postgresql://username:password@localhost:5432/coredesk_db
+```
 
+### First Migration
+1. Alembic migration generate koro:
 ```bash
-4. Create .env in the project root with your database credentials:
+alembic revision --autogenerate -m "Your message"
+```
+2. Apply migration to database:
 ```bash
-DATABASE_URL=postgresql://<username>:<password>@localhost:5432/<database_name>
-```bash
-
+alembic upgrade head
+```
 5. Run the app:
-## Run Locally
 ```bash
 uvicorn app.main:app --reload
-```bash
-
+```
 6. Visit API docs:
-
+```bash
 http://127.0.0.1:8000/docs
+```
