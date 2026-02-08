@@ -11,6 +11,10 @@ class UserCreate(BaseModel):
     password: str
     role: Optional[str] = "member"
 
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
 class UserUpdate(BaseModel):
     full_name: Optional[str]
     first_name: Optional[str]

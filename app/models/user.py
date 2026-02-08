@@ -11,7 +11,7 @@ class User(Base):
     first_name = Column(String(150), nullable=False)
     last_name = Column(String(150), nullable=False)
     email = Column(String(150), unique=True, index=True, nullable=False)
-    password = Column(String(255), nullable=False)
+    password = Column(String, nullable=False)
 
     role = Column(String(50), default="member")  # admin, member, viewer, manager
     is_active = Column(Boolean, default=True)
