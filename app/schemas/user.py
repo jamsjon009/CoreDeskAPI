@@ -1,33 +1,27 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, computed_field
 from typing import Optional
 from datetime import datetime
 
-# Request schema
+
 class UserCreate(BaseModel):
-    full_name: str
     first_name: str
     last_name: str
     email: EmailStr
     password: str
     role: Optional[str] = "member"
 
-class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str
 
 class UserUpdate(BaseModel):
-    full_name: Optional[str]
-    first_name: Optional[str]
-    last_name: Optional[str]
-    email: Optional[EmailStr]
-    password: Optional[str]
-    role: Optional[str]
-    is_active: Optional[bool]
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    password: Optional[str] = None
+    role: Optional[str] = None
+    is_active: Optional[bool] = None
 
-# Response schema
+
 class UserOut(BaseModel):
     id: int
-    full_name: str
     first_name: str
     last_name: str
     email: EmailStr
@@ -37,4 +31,9 @@ class UserOut(BaseModel):
     updated_at: Optional[datetime]
 
     class Config:
-        orm_mode = True
+        from_attributes = True
+
+    @computed_field
+    @property
+    def full_name(self) -> str:
+        return f"{self.first_name} {self.last_name}"
